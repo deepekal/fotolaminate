@@ -29,7 +29,9 @@ const Contact = ({
   title = "Contact & Inquiry",
   description = "Share your requirement and we will respond with pricing, specifications, or service guidance.",
 }: ContactProps) => {
-  const [form, setForm] = useState({ name: "", phone: "", email: "", machineType: "", message: "" });
+  const emptyForm = { name: "", phone: "", email: "", subject: "", machineType: "", message: "", website: "" };
+  const [form, setForm] = useState(emptyForm);
+  const [sending, setSending] = useState(false);
   const [machineTypes, setMachineTypes] = useState<string[]>(fallbackMachineTypes);
   useEffect(() => {
     api.categories
@@ -40,24 +42,31 @@ const Contact = ({
       .catch(() => {});
   }, []);
 
+  const fallbackError = "Sorry, we couldn't send your enquiry. Please call +91 9873184816 or WhatsApp us.";
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (sending) return;
+    setSending(true);
     try {
-      await fetch(
-        "https://script.google.com/macros/s/AKfycbzA4tiDnbgQKxEynU8UVgEqdakEiuVRFwfBpikvc-IGBfLmXpcX2yWvH4N90VwwPFEzGw/exec",
-        {
-          method: "POST",
-          mode: "no-cors",
-          headers: {
-            "Content-Type": "text/plain",
-          },
-          body: JSON.stringify(form),
-        }
-      );
-      toast.success("Thank you! We'll contact you shortly.");
-      setForm({ name: "", phone: "", email: "", machineType: "", message: "" });
-    } catch (error) {
-      toast.error("Something went wrong. Please try again later.");
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...form, machine_type: form.machineType, page_url: window.location.href }),
+      });
+      if (res.ok) {
+        toast.success("Thank you! Your enquiry has been sent — we'll contact you shortly.");
+        setForm(emptyForm);
+      } else if (res.status === 429) {
+        toast.error("Too many enquiries from this connection. Please call +91 9873184816 or WhatsApp us.");
+      } else {
+        const body = (await res.json().catch(() => null)) as { error?: string } | null;
+        toast.error(res.status === 400 && body?.error ? body.error : fallbackError);
+      }
+    } catch {
+      toast.error(fallbackError);
+    } finally {
+      setSending(false);
     }
   };
 
@@ -79,7 +88,7 @@ const Contact = ({
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
             onSubmit={handleSubmit}
-            className="space-y-4 rounded-lg bg-card p-6 shadow-industrial"
+            className="relative space-y-4 rounded-lg bg-card p-6 shadow-industrial"
           >
             <div className="grid gap-4 sm:grid-cols-2">
               <input
@@ -95,7 +104,7 @@ const Contact = ({
                 type="tel"
                 placeholder="Phone Number"
                 required
-                maxLength={15}
+                maxLength={20}
                 value={form.phone}
                 onChange={(e) => setForm({ ...form, phone: e.target.value })}
                 className="rounded-md border border-border bg-muted px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground focus:border-accent focus:outline-none"
@@ -109,6 +118,26 @@ const Contact = ({
               value={form.email}
               onChange={(e) => setForm({ ...form, email: e.target.value })}
               className="w-full rounded-md border border-border bg-muted px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground focus:border-accent focus:outline-none"
+            />
+            <input
+              type="text"
+              placeholder="Subject"
+              required
+              maxLength={150}
+              value={form.subject}
+              onChange={(e) => setForm({ ...form, subject: e.target.value })}
+              className="w-full rounded-md border border-border bg-muted px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground focus:border-accent focus:outline-none"
+            />
+            {/* Honeypot for spam bots — hidden from people and screen readers. */}
+            <input
+              type="text"
+              name="website"
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden="true"
+              value={form.website}
+              onChange={(e) => setForm({ ...form, website: e.target.value })}
+              className="absolute -left-[9999px] h-0 w-0 opacity-0"
             />
             <select
               value={form.machineType}
@@ -125,16 +154,17 @@ const Contact = ({
             <textarea
               placeholder="Your Message"
               rows={4}
-              maxLength={1000}
+              maxLength={2000}
               value={form.message}
               onChange={(e) => setForm({ ...form, message: e.target.value })}
               className="w-full rounded-md border border-border bg-muted px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground focus:border-accent focus:outline-none"
             />
             <button
               type="submit"
-              className="w-full rounded-md gradient-accent py-3 font-display text-sm font-bold uppercase tracking-wider text-accent-foreground transition-opacity hover:opacity-90"
+              disabled={sending}
+              className="w-full rounded-md gradient-accent py-3 font-display text-sm font-bold uppercase tracking-wider text-accent-foreground transition-opacity hover:opacity-90 disabled:cursor-wait disabled:opacity-60"
             >
-              Send Inquiry
+              {sending ? "Sending…" : "Send Inquiry"}
             </button>
           </motion.form>
 
