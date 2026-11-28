@@ -103,10 +103,13 @@ export function recordSuccess(ip: string, username: string) {
 }
 
 /**
- * Client IP as seen by our reverse proxy (OLS). The proxy appends the real address as the LAST
- * X-Forwarded-For entry; earlier entries come from the client and can be faked.
+ * Visitor IP. The site sits behind Cloudflare, which sends the visitor's address in CF-Connecting-IP
+ * (without it every visitor would share Cloudflare's edge IPs). Otherwise use the LAST
+ * X-Forwarded-For entry — the one our own proxy (OLS) appends; earlier entries can be faked.
  */
 export function clientIp(req: Request) {
+  const cf = req.headers.get("cf-connecting-ip")?.trim();
+  if (cf) return cf;
   const forwarded = req.headers.get("x-forwarded-for")?.split(",").map((s) => s.trim()).filter(Boolean);
   return (forwarded?.at(-1) ?? req.headers.get("x-real-ip") ?? "unknown").trim();
 }

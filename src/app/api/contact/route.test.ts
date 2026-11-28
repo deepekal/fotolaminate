@@ -91,6 +91,15 @@ describe("POST /api/contact", () => {
     expect((await post(valid, "fake-new, 8.8.8.8")).status).toBe(429);
   });
 
+  it("behind Cloudflare, limits by CF-Connecting-IP (not the shared edge IP)", async () => {
+    fetchMock.mockResolvedValue(new Response("{}", { status: 200 }));
+    const viaCf = (visitor: string) =>
+      POST(new Request("http://x/api/contact", { method: "POST", headers: { "content-type": "application/json", "x-forwarded-for": `${visitor}, 172.70.1.1`, "cf-connecting-ip": visitor }, body: JSON.stringify(valid) }));
+    for (let i = 0; i < 5; i++) expect((await viaCf("5.5.5.5")).status).toBe(200);
+    expect((await viaCf("5.5.5.5")).status).toBe(429);
+    expect((await viaCf("5.5.5.6")).status).toBe(200);
+  });
+
   it("rejects oversized bodies", async () => {
     const res = await POST(new Request("http://x/api/contact", { method: "POST", headers: { "content-type": "application/json", "content-length": "50000" }, body: "{}" }));
     expect(res.status).toBe(413);
