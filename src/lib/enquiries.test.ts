@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { buildEnquiryEmail, validateEnquiry } from "./enquiries";
+import { buildEnquiryEmail, validateEnquiry, whatsappNumber } from "./enquiries";
 
 const valid = { name: " Ravi ", phone: "+91 98731 84816", email: "ravi@example.com", subject: "Price", machine_type: "", message: "" };
 
@@ -49,4 +49,13 @@ describe("buildEnquiryEmail", () => {
     expect(text).toContain("9873184816");
     expect(text).toContain("ravi@example.com");
   });
+});
+
+describe("whatsappNumber", () => {
+  it.each([
+    ["98731 84816", "919873184816"],
+    ["09873184816", "919873184816"],
+    ["+91 98731-84816", "919873184816"],
+    ["+44 20 7946 0958", "442079460958"],
+  ])("%s → %s", (input, out) => expect(whatsappNumber(input)).toBe(out));
 });

@@ -15,10 +15,12 @@ const Stat = ({ label, value, onClick }: { label: string; value: number | string
 const Overview = ({ navigate }: { navigate: (hash: string) => void }) => {
   const [products, setProducts] = useState<ProductRecord[] | null>(null);
   const [posts, setPosts] = useState<BlogPostRecord[] | null>(null);
+  const [newEnquiries, setNewEnquiries] = useState<number | null>(null);
 
   useEffect(() => {
     api.products.list().then(setProducts).catch(() => setProducts([]));
     api.blogs.list().then(setPosts).catch(() => setPosts([]));
+    api.enquiries.list().then((list) => setNewEnquiries(list.filter((x) => !x.is_read).length)).catch(() => setNewEnquiries(null));
   }, []);
 
   if (!products || !posts) {
@@ -61,7 +63,8 @@ const Overview = ({ navigate }: { navigate: (hash: string) => void }) => {
         }
       />
       <div className="space-y-6 p-6">
-        <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-4 lg:grid-cols-5">
+          <Stat label="New enquiries" value={newEnquiries ?? "—"} onClick={() => navigate("/enquiries")} />
           <Stat label="Products" value={products.length} onClick={() => navigate("/products")} />
           <Stat label="Categories" value={categories} onClick={() => navigate("/categories")} />
           <Stat label="Blog posts" value={posts.length} onClick={() => navigate("/blogs")} />

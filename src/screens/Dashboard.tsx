@@ -5,10 +5,11 @@ import PageManager from "@/components/dashboard/PageManager";
 import ProductManager from "@/components/dashboard/ProductManager";
 import MediaLibrary from "@/components/dashboard/MediaLibrary";
 import CategoryManager from "@/components/dashboard/CategoryManager";
+import EnquiryManager from "@/components/dashboard/EnquiryManager";
 import Overview from "@/components/dashboard/Overview";
 import { ConfirmProvider } from "@/components/dashboard/confirm";
 import { btnPrimary, inputCls } from "@/components/dashboard/admin-ui";
-import { Eye, EyeOff, ExternalLink, FileText, Images, LayoutDashboard, LayoutTemplate, Loader2, LogOut, Menu, Package, Tags, X } from "lucide-react";
+import { Eye, EyeOff, ExternalLink, FileText, Images, Inbox, LayoutDashboard, LayoutTemplate, Loader2, LogOut, Menu, Package, Tags, X } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { api } from "@/lib/api";
 
@@ -16,6 +17,7 @@ const ADMIN_TOKEN_STORAGE_KEY = "admin_token";
 
 const sections = [
   { id: "dashboard", label: "Dashboard", icon: LayoutDashboard },
+  { id: "enquiries", label: "Enquiries", icon: Inbox },
   { id: "products", label: "Products", icon: Package },
   { id: "categories", label: "Categories", icon: Tags },
   { id: "blogs", label: "Blog posts", icon: FileText },
@@ -275,6 +277,7 @@ const DashboardPage = () => {
           {route.section === "products" ? <ProductManager key={`p-${route.id ?? "list"}`} {...sectionProps} /> : null}
           {route.section === "blogs" ? <BlogManager key={`b-${route.id ?? "list"}`} {...sectionProps} /> : null}
           {route.section === "pages" ? <PageManager key={`g-${route.id ?? "list"}`} {...sectionProps} /> : null}
+          {route.section === "enquiries" ? <EnquiryManager key={`e-${route.id ?? "list"}`} {...sectionProps} /> : null}
           {route.section === "categories" ? <CategoryManager key={`c-${route.id ?? "list"}`} {...sectionProps} /> : null}
           {route.section === "media" ? <MediaLibrary /> : null}
         </main>
