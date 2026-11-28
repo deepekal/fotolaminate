@@ -49,6 +49,11 @@ describe("sendEnquiryEmail", () => {
     expect(r.ok).toBe(false);
     if (!r.ok) expect(r.error).toContain("Mailjet 401");
   });
+  it("reports a per-message error status", async () => {
+    fetchMock.mockResolvedValue(new Response(JSON.stringify({ Messages: [{ Status: "error" }] }), { status: 200 }));
+    const r = await sendEnquiryEmail(e, cfg);
+    expect(r.ok).toBe(false);
+  });
   it("reports a network failure", async () => {
     fetchMock.mockRejectedValue(new Error("timeout"));
     expect(await sendEnquiryEmail(e, cfg)).toEqual({ ok: false, error: "timeout" });

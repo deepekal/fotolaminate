@@ -11,6 +11,7 @@ export function rateLimit(key: string, max: number, windowMs: number): boolean {
   hits.set(key, entry);
   if (hits.size > 5000) {
     for (const [k, v] of hits) if (now - v.first > windowMs) hits.delete(k);
+    if (hits.size > 10000) hits.clear(); // hard cap on memory
   }
   return true;
 }

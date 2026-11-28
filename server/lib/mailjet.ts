@@ -44,10 +44,16 @@ export async function sendEnquiryEmail(
       }),
       signal: AbortSignal.timeout(10_000),
     });
-    if (!res.ok) {
-      const body = await res.text().catch(() => "");
-      return { ok: false, error: `Mailjet ${res.status}: ${body.slice(0, 300)}` };
+    const body = await res.text().catch(() => "");
+    if (!res.ok) return { ok: false, error: `Mailjet ${res.status}: ${body.slice(0, 300)}` };
+    // v3.1 reports each message's outcome in Messages[].Status.
+    let status: unknown;
+    try {
+      status = (JSON.parse(body) as { Messages?: { Status?: string }[] }).Messages?.[0]?.Status;
+    } catch {
+      status = undefined;
     }
+    if (status !== undefined && status !== "success") return { ok: false, error: `Mailjet status ${String(status)}: ${body.slice(0, 300)}` };
     return { ok: true };
   } catch (err) {
     return { ok: false, error: err instanceof Error ? err.message : "Email send failed" };

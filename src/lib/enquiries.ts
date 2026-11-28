@@ -25,21 +25,27 @@ export type EnquiryRecord = EnquiryInput & {
 
 export const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const EMAIL_RE = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
 
 function str(v: unknown) {
   return typeof v === "string" ? v.trim() : "";
+}
+
+/** Single-line fields: collapse newlines, tabs and control characters to one space. */
+function line(v: unknown) {
+  // eslint-disable-next-line no-control-regex -- stripping control characters is the point
+  return str(v).replace(/[\s\u0000-\u001f\u007f]+/g, " ");
 }
 
 export function validateEnquiry(
   body: unknown,
 ): { ok: true; value: EnquiryInput } | { ok: false; error: string } {
   const b = (typeof body === "object" && body !== null ? body : {}) as Record<string, unknown>;
-  const name = str(b.name);
-  const phone = str(b.phone);
+  const name = line(b.name);
+  const phone = line(b.phone);
   const email = str(b.email);
-  const subject = str(b.subject);
-  const machineType = str(b.machine_type || b.machineType);
+  const subject = line(b.subject);
+  const machineType = line(b.machine_type || b.machineType);
   const message = str(b.message);
   const pageUrl = str(b.page_url);
 
@@ -82,7 +88,7 @@ export function escapeHtml(s: string) {
 }
 
 export function buildEnquiryEmail(e: EnquiryInput & { created_at?: string }) {
-  const subject = `New enquiry: ${e.subject} — ${e.name}`;
+  const subject = `New enquiry: ${e.subject} — ${e.name}`.slice(0, 200);
   const rows: [string, string][] = [
     ["Name", e.name],
     ["Phone", e.phone],

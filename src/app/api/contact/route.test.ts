@@ -84,4 +84,15 @@ describe("POST /api/contact", () => {
     expect((await post(valid, "9.9.9.9")).status).toBe(429);
     expect((await post(valid, "9.9.9.10")).status).toBe(200);
   });
+
+  it("uses the proxy-added (last) X-Forwarded-For entry, so a faked first entry doesn't reset the limit", async () => {
+    fetchMock.mockResolvedValue(new Response("{}", { status: 200 }));
+    for (let i = 0; i < 5; i++) expect((await post(valid, `fake${i}, 8.8.8.8`)).status).toBe(200);
+    expect((await post(valid, "fake-new, 8.8.8.8")).status).toBe(429);
+  });
+
+  it("rejects oversized bodies", async () => {
+    const res = await POST(new Request("http://x/api/contact", { method: "POST", headers: { "content-type": "application/json", "content-length": "50000" }, body: "{}" }));
+    expect(res.status).toBe(413);
+  });
 });

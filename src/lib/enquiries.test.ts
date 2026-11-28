@@ -10,6 +10,7 @@ describe("validateEnquiry", () => {
     [{ ...valid, phone: "12ab" }, "phone"],
     [{ ...valid, email: "" }, "email"],
     [{ ...valid, email: "not-an-email" }, "email"],
+    [{ ...valid, email: "x?cc=attacker@evil.com&body=hi@a.co" }, "email"],
     [{ ...valid, subject: " " }, "subject"],
     [{ ...valid, message: "x".repeat(2001) }, "Message"],
   ])("rejects %o", (body, word) => {
@@ -24,6 +25,11 @@ describe("validateEnquiry", () => {
       ok: true,
       value: { name: "Ravi", phone: "+91 98731 84816", email: "ravi@example.com", subject: "Price", machine_type: null, message: null, page_url: null },
     });
+  });
+
+  it("collapses newlines in single-line fields", () => {
+    const r = validateEnquiry({ ...valid, subject: "Price\r\nBcc: x", name: "Ravi\tKumar" });
+    expect(r.ok && [r.value.subject, r.value.name]).toEqual(["Price Bcc: x", "Ravi Kumar"]);
   });
 
   it("accepts machineType (camelCase from the old form)", () => {

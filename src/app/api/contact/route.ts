@@ -11,9 +11,13 @@ export const dynamic = "force-dynamic";
 
 const MAX_PER_IP = 5;
 const WINDOW_MS = 10 * 60 * 1000;
+// Site-wide cap on notification emails: beyond it enquiries are still saved (resend from the dashboard).
+const MAX_EMAILS_PER_HOUR = 30;
+const MAX_BODY_BYTES = 20_000;
 
 /** Public contact form: save the enquiry, then email it to the owner via Mailjet. */
 export async function POST(req: Request) {
+  if (Number(req.headers.get("content-length") ?? 0) > MAX_BODY_BYTES) return jsonError(413, "Enquiry is too large.");
   const body = (await req.json().catch(() => ({}))) as Record<string, unknown>;
 
   // Honeypot: real visitors never see or fill the "website" field.
@@ -43,7 +47,12 @@ export async function POST(req: Request) {
   // The enquiry is saved, so the visitor gets success even if the email fails —
   // the dashboard shows the email status and can resend.
   try {
-    await deliverEnquiry(row);
+    if (rateLimit("contact:email:global", MAX_EMAILS_PER_HOUR, 60 * 60 * 1000)) await deliverEnquiry(row);
+    else
+      await query("update public.enquiries set email_status = 'failed', email_error = $2 where id = $1", [
+        row.id,
+        "Hourly email limit reached — use Resend email",
+      ]);
   } catch {
     // status stays 'pending'; visible in the dashboard
   }

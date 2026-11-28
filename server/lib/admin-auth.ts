@@ -102,6 +102,11 @@ export function recordSuccess(ip: string, username: string) {
   for (const k of keysFor(ip, username)) attempts.delete(k);
 }
 
+/**
+ * Client IP as seen by our reverse proxy (OLS). The proxy appends the real address as the LAST
+ * X-Forwarded-For entry; earlier entries come from the client and can be faked.
+ */
 export function clientIp(req: Request) {
-  return (req.headers.get("x-forwarded-for")?.split(",")[0] ?? req.headers.get("x-real-ip") ?? "unknown").trim();
+  const forwarded = req.headers.get("x-forwarded-for")?.split(",").map((s) => s.trim()).filter(Boolean);
+  return (forwarded?.at(-1) ?? req.headers.get("x-real-ip") ?? "unknown").trim();
 }

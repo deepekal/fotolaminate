@@ -128,14 +128,18 @@ const EnquiryManager = ({ routeId, navigate }: SectionProps) => {
     if (actionId === "delete") {
       const ok = await confirm({ title: `Delete ${chosen.length} enquiries?`, description: "This cannot be undone.", confirmLabel: "Delete" });
       if (!ok) return;
-      for (const row of chosen) await api.enquiries.remove(row.id).catch(() => {});
-      toast.success("Enquiries deleted");
+      let failed = 0;
+      for (const row of chosen) await api.enquiries.remove(row.id).catch(() => failed++);
+      if (failed) toast.error(`${failed} of ${chosen.length} enquiries could not be deleted`);
+      else toast.success("Enquiries deleted");
       await refresh();
       return;
     }
     const isRead = actionId === "read";
-    for (const row of chosen) await api.enquiries.setRead(row.id, isRead).then(replace).catch(() => {});
-    toast.success(isRead ? "Marked as read" : "Marked as unread");
+    let failed = 0;
+    for (const row of chosen) await api.enquiries.setRead(row.id, isRead).then(replace).catch(() => failed++);
+    if (failed) toast.error(`${failed} of ${chosen.length} enquiries could not be updated`);
+    else toast.success(isRead ? "Marked as read" : "Marked as unread");
   }
 
   const filterLink = (key: Filter, label: string, count: number) => (
@@ -227,7 +231,7 @@ const EnquiryManager = ({ routeId, navigate }: SectionProps) => {
   }
 
   const x = selected;
-  const mailto = `mailto:${x.email}?subject=${encodeURIComponent(`Re: ${x.subject}`)}`;
+  const mailto = `mailto:${encodeURIComponent(x.email)}?subject=${encodeURIComponent(`Re: ${x.subject}`)}`;
   const details: [string, React.ReactNode][] = [
     ["Name", x.name],
     ["Phone", <a key="p" href={`tel:${x.phone.replace(/[^\d+]/g, "")}`} className="text-accent hover:underline">{x.phone}</a>],
@@ -278,7 +282,7 @@ const EnquiryManager = ({ routeId, navigate }: SectionProps) => {
             {x.email_status === "failed" && x.email_error ? <p className="break-words text-xs text-red-700">{x.email_error}</p> : null}
             {x.email_status === "sent" && x.email_sent_at ? <p className="text-xs text-slate-500">Sent {formatReceived(x.email_sent_at)}</p> : null}
             <div className="flex flex-wrap gap-2 pt-1">
-              {x.email_status !== "sent" ? (
+              {x.email_status !== "sent" && !(x.email_status === "pending" && Date.now() - new Date(x.created_at).getTime() < 2 * 60 * 1000) ? (
                 <button type="button" onClick={() => void resend(x)} disabled={resending} className={btnSecondary}>
                   {resending ? <Loader2 size={15} className="animate-spin" aria-hidden="true" /> : <RefreshCw size={15} aria-hidden="true" />} Resend email
                 </button>
