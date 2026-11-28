@@ -97,3 +97,22 @@ create unique index if not exists product_categories_slug_key on public.product_
 alter table public.products add column if not exists product_code text;
 alter table public.products add column if not exists size text;
 create unique index if not exists products_product_code_key on public.products (upper(product_code)) where product_code is not null;
+
+create table if not exists public.enquiries (
+  id uuid primary key default gen_random_uuid(),
+  name text not null,
+  phone text not null,
+  email text not null,
+  subject text not null,
+  machine_type text,
+  message text,
+  page_url text,
+  ip text,
+  user_agent text,
+  email_status text not null default 'pending',
+  email_error text,
+  email_sent_at timestamptz,
+  is_read boolean not null default false,
+  created_at timestamptz not null default now()
+);
+create index if not exists enquiries_created_at_idx on public.enquiries (created_at desc);
