@@ -1,5 +1,7 @@
 import type { CategoryRecord } from "@/lib/categories";
 export type { CategoryRecord } from "@/lib/categories";
+import type { EnquiryRecord } from "@/lib/enquiries";
+export type { EnquiryRecord } from "@/lib/enquiries";
 
 export type BlogPostRecord = {
   id: string;
@@ -181,6 +183,13 @@ export const api = {
         `/api/categories/${encodeURIComponent(id)}${moveTo ? `?moveTo=${encodeURIComponent(moveTo)}` : ""}`,
         { method: "DELETE" },
       ),
+  },
+  enquiries: {
+    list: () => apiFetch<EnquiryRecord[]>("/api/enquiries"),
+    setRead: (id: string, is_read: boolean) =>
+      apiFetch<EnquiryRecord>(`/api/enquiries/${encodeURIComponent(id)}`, { method: "PATCH", body: JSON.stringify({ is_read }) }),
+    remove: (id: string) => apiFetch<{ ok: true }>(`/api/enquiries/${encodeURIComponent(id)}`, { method: "DELETE" }),
+    resend: (id: string) => apiFetch<EnquiryRecord>(`/api/enquiries/${encodeURIComponent(id)}/resend`, { method: "POST" }),
   },
   pages: {
     list: () => apiFetch<PageContent[]>("/api/pages"),
