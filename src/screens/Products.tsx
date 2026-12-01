@@ -37,11 +37,11 @@ const ProductCard = ({ product }: { product: ProductRecord }) => (
     href={`/products/${product.slug}`}
     className="group flex flex-col overflow-hidden rounded-lg border border-border bg-white shadow-industrial hover-lift"
   >
-    <div className="relative flex h-44 items-center justify-center overflow-hidden bg-white p-3">
+    <div className="relative aspect-[7/5] w-full overflow-hidden bg-white">
       <img
         src={product.cover_image_url || getCategoryFallback(product.category)}
         alt={product.name}
-        className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-105"
+        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
         loading="lazy"
         onError={(e) => {
           e.currentTarget.src = getCategoryFallback(product.category);
@@ -50,9 +50,9 @@ const ProductCard = ({ product }: { product: ProductRecord }) => (
     </div>
     <div className="flex flex-1 flex-col border-t border-border p-4">
       {product.size ? (
-        <span className="mb-1.5 self-start rounded-md bg-primary/10 px-2 py-0.5 text-xs font-bold text-primary">{product.size}</span>
+        <span className="mb-1.5 self-center rounded-md bg-primary/10 px-2 py-0.5 text-xs font-bold text-primary">{product.size}</span>
       ) : null}
-      <h3 className="mb-1 font-display text-base font-bold leading-snug text-foreground transition-colors group-hover:text-accent">
+      <h3 className="mb-1 text-center font-display text-base font-bold leading-snug text-foreground transition-colors group-hover:text-accent">
         {product.name}
       </h3>
       {product.summary ? (
