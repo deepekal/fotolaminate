@@ -37,7 +37,7 @@ export default function CataloguePage() {
                     <div>
                       <h2 className="font-display text-2xl font-bold text-foreground">View & Download catalogue</h2>
                       <p className="mt-2 text-sm text-muted-foreground">
-                        Browse our complete product range directly on this page, or download the PDF.
+                        Click the catalogue cover below or the button to download the PDF.
                       </p>
                     </div>
 
@@ -61,16 +61,23 @@ export default function CataloguePage() {
                   </div>
                 </div>
 
-                <div className="mx-auto w-full max-w-4xl overflow-hidden rounded-xl border border-border bg-white shadow-2xl">
-                  {/* A4 aspect ratio is approx 1:1.414 (width:height) */}
-                  <div className="relative w-full" style={{ paddingBottom: '141.4%' }}>
-                    <iframe
-                      src="/FotolaminateCatalogue.pdf#toolbar=0&navpanes=0&scrollbar=0"
-                      className="absolute left-0 top-0 h-full w-full border-none"
-                      title="Product Catalogue Viewer"
-                    />
-                  </div>
-                </div>
+                <a
+                  href="/FotolaminateCatalogue.pdf"
+                  download
+                  aria-label="Download the Foto Laminate catalogue (PDF)"
+                  className="group mx-auto block w-full max-w-xl overflow-hidden rounded-xl border border-border bg-white shadow-2xl transition-shadow hover:shadow-industrial"
+                >
+                  <img
+                    src="/catalogue-cover.webp"
+                    alt="Foto Laminate product catalogue cover"
+                    width={704}
+                    height={928}
+                    className="h-auto w-full transition-transform duration-500 group-hover:scale-[1.02]"
+                  />
+                  <span className="block gradient-accent py-3 text-center font-display text-sm font-bold uppercase tracking-wider text-accent-foreground transition-opacity group-hover:opacity-90">
+                    Click to download PDF
+                  </span>
+                </a>
               </div>
 
               {/* We Are Growing Section */}
