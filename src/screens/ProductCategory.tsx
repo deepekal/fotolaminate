@@ -151,11 +151,11 @@ const ProductCategoryPage = ({
                     href={`/products/${p.slug}`}
                     className="group overflow-hidden rounded-lg bg-white shadow-industrial hover-lift border border-border"
                   >
-                    <div className="relative h-52 overflow-hidden bg-white">
+                    <div className="relative aspect-[7/5] w-full overflow-hidden bg-white">
                       <img
                         src={p.cover_image_url || getCategoryFallback(p.category)}
                         alt={p.name}
-                        className="h-full w-full object-contain"
+                        className="h-full w-full object-cover"
                         loading="lazy"
                         onError={(e) => {
                           e.currentTarget.src = getCategoryFallback(p.category);

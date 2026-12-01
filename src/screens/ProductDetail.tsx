@@ -333,11 +333,11 @@ const ProductDetailPage = ({
                       href={`/products/${rel.slug}`}
                       className="group overflow-hidden rounded-lg border border-border bg-white shadow-industrial hover-lift transition-all"
                     >
-                      <div className="relative h-44 overflow-hidden bg-white p-3">
+                      <div className="relative aspect-[7/5] w-full overflow-hidden bg-white">
                         <img
                           src={rel.cover_image_url || getCategoryFallback(rel.category)}
                           alt={rel.name}
-                          className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-105"
+                          className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
                           loading="lazy"
                           onError={(e) => {
                             e.currentTarget.src = getCategoryFallback(rel.category);
