@@ -1,17 +1,19 @@
 import { query } from "@server/lib/db";
 import { buildEnquiryEmail, type EnquiryInput, type EnquiryRecord } from "@/lib/enquiries";
 
-export type MailjetConfig = { apiKey: string; secretKey: string; to: string; fromEmail: string; fromName: string };
+export type MailjetConfig = { apiKey: string; secretKey: string; to: string[]; fromEmail: string; fromName: string };
 
 /** Mailjet settings from the server .env, or null when the API keys are not set. */
 export function mailjetConfig(): MailjetConfig | null {
   const apiKey = process.env.MAILJET_API_KEY?.trim() ?? "";
   const secretKey = process.env.MAILJET_SECRET_KEY?.trim() ?? "";
   if (!apiKey || !secretKey) return null;
+  const recipients = (process.env.CONTACT_TO_EMAIL ?? "").split(",").map((s) => s.trim()).filter(Boolean);
   return {
     apiKey,
     secretKey,
-    to: process.env.CONTACT_TO_EMAIL?.trim() || "codalam@yahoo.co.in",
+    // CONTACT_TO_EMAIL may list several addresses, separated by commas.
+    to: recipients.length ? recipients : ["codalam@yahoo.co.in"],
     fromEmail: process.env.CONTACT_FROM_EMAIL?.trim() || "enquiry@fotolaminate.com",
     fromName: process.env.CONTACT_FROM_NAME?.trim() || "Foto Laminate Website",
   };
@@ -33,7 +35,7 @@ export async function sendEnquiryEmail(
         Messages: [
           {
             From: { Email: cfg.fromEmail, Name: cfg.fromName },
-            To: [{ Email: cfg.to }],
+            To: cfg.to.map((Email) => ({ Email })),
             ReplyTo: { Email: e.email, Name: e.name },
             Subject: mail.subject,
             TextPart: mail.text,
