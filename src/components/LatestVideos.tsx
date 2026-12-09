@@ -108,7 +108,7 @@ const LatestVideos = ({ limit = 3, viewAllHref, viewAllLabel = "View all videos"
           <div className="grid gap-8 md:grid-cols-3">
             {[0, 1, 2].slice(0, limit).map((i) => (
               <div key={i} className="overflow-hidden rounded-lg border border-border bg-white shadow-industrial">
-                <div className="h-48 bg-muted" />
+                <div className="aspect-video bg-muted" />
                 <div className="space-y-3 p-5">
                   <div className="h-4 w-1/2 rounded bg-muted" />
                   <div className="h-6 w-5/6 rounded bg-muted" />
@@ -132,10 +132,10 @@ const LatestVideos = ({ limit = 3, viewAllHref, viewAllLabel = "View all videos"
                 <button
                   key={v.id}
                   onClick={() => setSelectedVideo(v)}
-                  className="group overflow-hidden rounded-lg border border-border bg-white text-left shadow-industrial hover-lift"
+                  className="group flex h-full flex-col overflow-hidden rounded-lg border border-border bg-white text-left shadow-industrial hover-lift"
                   title={v.title}
                 >
-                  <div className="relative h-48 overflow-hidden bg-white">
+                  <div className="relative aspect-video w-full shrink-0 overflow-hidden bg-muted">
                     {v.thumbnailUrl ? (
                       <img
                         src={v.thumbnailUrl}
@@ -155,7 +155,7 @@ const LatestVideos = ({ limit = 3, viewAllHref, viewAllLabel = "View all videos"
                     </div>
                   </div>
 
-                  <div className="p-5">
+                  <div className="flex flex-1 flex-col p-5">
                     <div className="mb-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-muted-foreground">
                       {v.publishedAt ? (
                         <span className="inline-flex items-center gap-2">
@@ -169,7 +169,7 @@ const LatestVideos = ({ limit = 3, viewAllHref, viewAllLabel = "View all videos"
                       {v.title}
                     </h3>
 
-                    <div className="mt-4 font-display text-sm font-semibold text-accent">Watch Video →</div>
+                    <div className="mt-auto pt-4 font-display text-sm font-semibold text-accent">Watch Video →</div>
                   </div>
                 </button>
               ))}

@@ -144,7 +144,7 @@ const FeaturedProducts = ({ enquireHref = "/contact", initialProducts }: Feature
           <div className="grid gap-8 md:grid-cols-3">
             {[0, 1, 2].map((i) => (
               <div key={i} className="overflow-hidden rounded-lg border border-border bg-white">
-                <div className="h-56 bg-muted" />
+                <div className="aspect-[7/5] bg-muted" />
                 <div className="space-y-3 p-5">
                   <div className="h-6 w-2/3 rounded bg-muted" />
                   <div className="h-4 w-full rounded bg-muted" />
@@ -163,15 +163,15 @@ const FeaturedProducts = ({ enquireHref = "/contact", initialProducts }: Feature
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: i * 0.15 }}
-                className="group overflow-hidden rounded-lg border border-border bg-white hover-lift"
+                className="group flex h-full flex-col overflow-hidden rounded-lg border border-border bg-white hover-lift"
               >
-                <div className="relative h-56 overflow-hidden bg-white">
+                <div className="relative aspect-[7/5] w-full shrink-0 overflow-hidden bg-white">
                   <Image
                     src={typeof p.img === "string" ? p.img : (p.img as { src: string }).src}
                     alt={p.name}
                     fill
                     sizes="(min-width: 768px) 400px, 100vw"
-                    className="object-contain"
+                    className="object-cover"
                     unoptimized={!canOptimize(typeof p.img === "string" ? p.img : (p.img as { src: string }).src)}
                     onError={(e) => {
                       e.currentTarget.src = typeof fallbackImg === "string" ? fallbackImg : fallbackImg.src;
@@ -181,8 +181,8 @@ const FeaturedProducts = ({ enquireHref = "/contact", initialProducts }: Feature
                     BEST SELLER
                   </div>
                 </div>
-                <div className="p-5">
-                  <h3 className="mb-3 font-display text-xl font-bold text-foreground">{p.name}</h3>
+                <div className="flex flex-1 flex-col p-5">
+                  <h3 className="mb-3 line-clamp-2 font-display text-xl font-bold text-foreground">{p.name}</h3>
                   <div className="mb-4 space-y-2">
                     {p.specs.map((s) => (
                       <div key={s.label} className="flex justify-between gap-4 text-sm">
@@ -193,7 +193,7 @@ const FeaturedProducts = ({ enquireHref = "/contact", initialProducts }: Feature
                       </div>
                     ))}
                   </div>
-                  <div className="flex gap-2">
+                  <div className="mt-auto flex gap-2">
                     <Link
                       href={`/products/${p.slug}`}
                       className="flex-1 rounded-md border border-border py-2.5 text-center font-display text-sm font-bold text-foreground transition-colors hover:border-accent hover:text-accent"

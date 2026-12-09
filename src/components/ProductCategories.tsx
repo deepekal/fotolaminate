@@ -172,32 +172,32 @@ const ProductCategories = ({
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: i * 0.1 }}
-            className="group overflow-hidden rounded-lg bg-white shadow-industrial hover-lift"
+            className="group flex h-full flex-col overflow-hidden rounded-lg bg-white shadow-industrial hover-lift"
           >
-            <div className="relative h-52 overflow-hidden">
+            <div className="relative aspect-[7/5] w-full shrink-0 overflow-hidden bg-white">
               <Image
                 src={normalizeImageSrc(cat.img ?? getFallbackImage(cat.title))}
                 alt={cat.title}
                 fill
                 sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw"
-                className="object-contain"
+                className="object-cover"
                 unoptimized={!canOptimize(normalizeImageSrc(cat.img ?? getFallbackImage(cat.title)))}
               />
             </div>
-            <div className="p-5">
-              <h3 className="mb-2 font-display text-lg font-bold text-foreground">{cat.title}</h3>
+            <div className="flex flex-1 flex-col p-5">
+              <h3 className="mb-2 line-clamp-2 font-display text-lg font-bold text-foreground">{cat.title}</h3>
               {cat.desc ? <p className="mb-4 text-sm text-muted-foreground">{cat.desc}</p> : null}
               {cat.href.startsWith("/") ? (
                 <Link
                   href={cat.href}
-                  className="inline-block font-display text-sm font-semibold text-accent transition-colors hover:text-accent/80"
+                  className="mt-auto inline-block font-display text-sm font-semibold text-accent transition-colors hover:text-accent/80"
                 >
                   {detailsLabel}
                 </Link>
               ) : (
                 <a
                   href={cat.href}
-                  className="inline-block font-display text-sm font-semibold text-accent transition-colors hover:text-accent/80"
+                  className="mt-auto inline-block font-display text-sm font-semibold text-accent transition-colors hover:text-accent/80"
                 >
                   {detailsLabel}
                 </a>
