@@ -165,7 +165,7 @@ const Footer = () => {
     </div>
 
     <div className="border-t border-primary-foreground/10 bg-black/20">
-      <div className="container-max py-5 text-xs text-primary-foreground/55">
+      <div className="container-max py-5 text-center text-xs text-primary-foreground/55">
         <p>
           © {new Date().getFullYear()} Foto Laminate. All rights reserved.
           <span className="ml-3 whitespace-nowrap">GST: 07ACJPV6163A1ZJ</span>
