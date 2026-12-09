@@ -197,9 +197,14 @@ const Contact = ({
               <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg gradient-navy text-primary-foreground">
                 <Mail size={18} />
               </div>
-              <a href="mailto:infofotolaminate@gmail.com" className="text-sm font-medium text-accent hover:underline">
-                infofotolaminate@gmail.com
-              </a>
+              <div className="flex flex-col gap-1">
+                <a href="mailto:infofotolaminate@gmail.com" className="text-sm font-medium text-accent hover:underline">
+                  infofotolaminate@gmail.com
+                </a>
+                <a href="mailto:codalam@yahoo.co.in" className="text-sm font-medium text-accent hover:underline">
+                  codalam@yahoo.co.in
+                </a>
+              </div>
             </div>
 
             <div className="flex items-start gap-4 rounded-lg bg-card p-4 shadow-industrial">

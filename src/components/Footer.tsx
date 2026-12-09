@@ -155,9 +155,14 @@ const Footer = () => {
             </li>
             <li className="flex gap-3">
               <Mail size={16} className="mt-0.5 shrink-0 text-accent" aria-hidden="true" />
-              <a href="mailto:infofotolaminate@gmail.com" className={linkClass}>
-                infofotolaminate@gmail.com
-              </a>
+              <span className="flex flex-col">
+                <a href="mailto:infofotolaminate@gmail.com" className={linkClass}>
+                  infofotolaminate@gmail.com
+                </a>
+                <a href="mailto:codalam@yahoo.co.in" className={linkClass}>
+                  codalam@yahoo.co.in
+                </a>
+              </span>
             </li>
           </ul>
         </address>

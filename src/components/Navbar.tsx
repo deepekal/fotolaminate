@@ -192,6 +192,10 @@ const Navbar = () => {
                   <Mail size={16} className="text-accent" aria-hidden="true" />
                   infofotolaminate@gmail.com
                 </a>
+                <a href="mailto:codalam@yahoo.co.in" className="flex items-center gap-3 py-1 hover:text-accent">
+                  <Mail size={16} className="text-accent" aria-hidden="true" />
+                  codalam@yahoo.co.in
+                </a>
               </div>
             </div>
           </motion.div>
