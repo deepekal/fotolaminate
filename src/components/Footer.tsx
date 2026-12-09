@@ -165,30 +165,11 @@ const Footer = () => {
     </div>
 
     <div className="border-t border-primary-foreground/10 bg-black/20">
-      <div className="container-max flex flex-col gap-3 py-5 text-xs text-primary-foreground/55 md:flex-row md:items-center md:justify-between">
+      <div className="container-max py-5 text-xs text-primary-foreground/55">
         <p>
           © {new Date().getFullYear()} Foto Laminate. All rights reserved.
           <span className="ml-3 whitespace-nowrap">GST: 07ACJPV6163A1ZJ</span>
         </p>
-        <div className="flex flex-wrap items-center gap-x-5 gap-y-2 md:pr-16">
-          <Link href="/privacy-disclaimer" className="transition-colors hover:text-accent">
-            Privacy &amp; disclaimer
-          </Link>
-          <Link href="/dashboard" className="text-primary-foreground/30 transition-colors hover:text-primary-foreground/70">
-            Admin
-          </Link>
-          <span>
-            Designed and developed by{" "}
-            <a
-              href="https://www.daitpartners.com"
-              target="_blank"
-              rel="noopener"
-              className="font-semibold text-primary-foreground/80 underline-offset-4 transition-colors hover:text-accent hover:underline"
-            >
-              DAIT Partners
-            </a>
-          </span>
-        </div>
       </div>
     </div>
   </footer>
