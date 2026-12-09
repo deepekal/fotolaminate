@@ -110,12 +110,12 @@ const CategoryProductTable = ({ category, products, fallbackImage }: Props) => {
                 <td className="min-w-[320px] max-w-[520px] border-t border-border px-4 py-3 leading-relaxed text-muted-foreground">
                   <span className="line-clamp-3">{p.summary ?? ""}</span>
                 </td>
-                <td className="w-28 border-t border-border px-4 py-2 text-center">
+                <td className="w-32 min-w-[122px] border-t border-border px-4 py-2 text-center">
                   <Link href={`/products/${p.slug}`} className="inline-block">
                     <img
                       src={p.cover_image_url || fallbackImage || ""}
                       alt={p.name}
-                      className="mx-auto h-16 w-auto max-w-[96px] rounded bg-white object-contain"
+                      className="mx-auto h-16 w-[90px] max-w-none rounded bg-white object-cover"
                       loading="lazy"
                       onError={(e) => {
                         if (fallbackImage) e.currentTarget.src = fallbackImage;

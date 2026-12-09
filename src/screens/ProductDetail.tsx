@@ -145,7 +145,7 @@ const ProductDetailPage = ({
                     <img
                       src={product.cover_image_url || getCategoryFallback(product.category)}
                       alt={product.name}
-                      className="h-80 w-full object-contain"
+                      className="aspect-[7/5] h-auto w-full object-cover"
                       fetchPriority="high"
                       onError={(e) => {
                         e.currentTarget.src = getCategoryFallback(product.category);
@@ -160,7 +160,7 @@ const ProductDetailPage = ({
                           <img
                             src={u}
                             alt="Gallery"
-                            className="h-24 w-full object-contain"
+                            className="aspect-[7/5] h-auto w-full object-cover"
                             loading="lazy"
                             onError={(e) => {
                               e.currentTarget.src = getCategoryFallback(product.category);
