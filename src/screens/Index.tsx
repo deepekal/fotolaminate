@@ -13,6 +13,7 @@ const Applications = dynamic(() => import("@/components/Applications"));
 const Manufacturing = dynamic(() => import("@/components/Manufacturing"));
 const GrowingCompany = dynamic(() => import("@/components/GrowingCompany"));
 const ManufacturingUnits = dynamic(() => import("@/components/ManufacturingUnits"));
+const IndustriesWeServe = dynamic(() => import("@/components/IndustriesWeServe"));
 const LatestVideos = dynamic(() => import("@/components/LatestVideos"));
 const Testimonials = dynamic(() => import("@/components/Testimonials"));
 const FAQSection = dynamic(() => import("@/components/FAQSection"));
@@ -105,6 +106,7 @@ const Index = ({ page, initialProducts }: IndexProps) => {
         stats={getStatItems(growingSection)}
       />
       <ManufacturingUnits />
+      <IndustriesWeServe />
       <QualityClients
         qualityTitle={getFieldValue(qualityClientsSection, "h2")}
         qualityDescription={getFieldValue(qualityClientsSection, "p")}

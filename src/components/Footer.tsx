@@ -81,22 +81,6 @@ const Footer = () => {
             Photo lamination, coating, cutting and album-making machines, built at our factory in Maidan Garhi,
             New Delhi, and delivered across India.
           </p>
-          <ul className="mt-6 flex flex-wrap gap-2" aria-label="Foto Laminate on social media">
-            {socialLinks.map(({ label, href, icon: Icon }) => (
-              <li key={label}>
-                <a
-                  href={href}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label={label}
-                  title={label}
-                  className="flex h-9 w-9 items-center justify-center rounded-full border border-primary-foreground/15 text-primary-foreground/75 transition-colors hover:border-accent hover:bg-accent hover:text-accent-foreground focus-visible:border-accent focus-visible:outline-none"
-                >
-                  <Icon size={16} aria-hidden="true" />
-                </a>
-              </li>
-            ))}
-          </ul>
         </div>
 
         <nav aria-label="Footer" className="lg:col-span-3">
@@ -169,12 +153,48 @@ const Footer = () => {
       </div>
     </div>
 
-    <div className="border-t border-primary-foreground/10 bg-black/20">
-      <div className="container-max py-5 text-center text-xs text-primary-foreground/55">
-        <p>
-          © {new Date().getFullYear()} Foto Laminate. All rights reserved.
-          <span className="ml-3 whitespace-nowrap">GST: 07ACJPV6163A1ZJ</span>
-        </p>
+    {/* Brand strip: social links | CODALAM wordmark | copyright */}
+    <div className="border-t border-primary-foreground/10 bg-[hsl(216_80%_15%)]">
+      <div className="container-max grid items-center gap-6 pb-24 pt-6 text-center lg:grid-cols-3 lg:pb-6 lg:text-left">
+        <div className="flex flex-col items-center gap-3 sm:flex-row sm:justify-center lg:justify-start">
+          <span className="font-display text-xl font-bold text-primary-foreground">Stay rooted :</span>
+          <ul className="flex flex-wrap justify-center gap-2" aria-label="Foto Laminate on social media">
+            {socialLinks.map(({ label, href, icon: Icon }) => (
+              <li key={label}>
+                <a
+                  href={href}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={label}
+                  title={label}
+                  className="flex h-10 w-10 items-center justify-center rounded-full border border-primary-foreground/30 text-primary-foreground/85 transition-colors hover:border-accent hover:bg-accent hover:text-accent-foreground focus-visible:border-accent focus-visible:outline-none"
+                >
+                  <Icon size={17} aria-hidden="true" />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="flex flex-col items-center">
+          <img src="/codalam-logo.png" alt="CODALAM" width={123} height={59} className="h-auto w-[104px]" loading="lazy" />
+          <span
+            className="mt-1 text-4xl leading-none text-primary-foreground md:text-5xl"
+            style={{ fontFamily: "var(--font-script), cursive" }}
+          >
+            Fotolaminate
+          </span>
+        </div>
+
+        <div className="mx-auto text-xs text-primary-foreground/75 lg:mx-0 lg:ml-auto lg:text-right">
+          <p>
+            © {new Date().getFullYear()} Foto Laminate. All rights reserved.
+            <span className="ml-3 whitespace-nowrap">GST: 07ACJPV6163A1ZJ</span>
+          </p>
+          <p className="mt-2 border-t border-primary-foreground/40 pt-2 text-sm font-semibold text-primary-foreground">
+            The Site is Fully Secured Free from Malware and Virus.
+          </p>
+        </div>
       </div>
     </div>
   </footer>

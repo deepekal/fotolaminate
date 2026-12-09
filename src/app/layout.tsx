@@ -73,13 +73,20 @@ export const metadata: Metadata = {
   manifest: "/manifest.webmanifest",
 };
 
-import { Rajdhani, Open_Sans } from "next/font/google";
+import { Rajdhani, Open_Sans, Kaushan_Script } from "next/font/google";
 
 const rajdhani = Rajdhani({
   subsets: ["latin"],
   // Only headings/labels use Rajdhani, all at semibold or bold.
   weight: ["600", "700"],
   variable: "--font-display",
+});
+
+// Brand wordmark in the footer strip only.
+const kaushan = Kaushan_Script({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-script",
 });
 
 const openSans = Open_Sans({
@@ -90,7 +97,7 @@ const openSans = Open_Sans({
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${rajdhani.variable} ${openSans.variable}`}>
+    <html lang="en" className={`${rajdhani.variable} ${openSans.variable} ${kaushan.variable}`}>
       <head>
         <meta name="google-site-verification" content="verification_placeholder" />
       </head>
