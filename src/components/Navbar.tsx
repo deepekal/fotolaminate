@@ -188,9 +188,9 @@ const Navbar = () => {
                     {p.display}
                   </a>
                 ))}
-                <a href="mailto:codalam@yahoo.co.in" className="flex items-center gap-3 py-1 hover:text-accent">
+                <a href="mailto:infofotolaminate@gmail.com" className="flex items-center gap-3 py-1 hover:text-accent">
                   <Mail size={16} className="text-accent" aria-hidden="true" />
-                  codalam@yahoo.co.in
+                  infofotolaminate@gmail.com
                 </a>
               </div>
             </div>

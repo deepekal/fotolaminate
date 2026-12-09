@@ -80,8 +80,8 @@ const PrivacyDisclaimerPage = () => (
         <div className="mt-16 rounded-lg border border-border bg-muted p-8 text-center">
           <p className="text-sm text-muted-foreground">
             Last Updated: May 2026. For any questions regarding our policies, please contact us at{" "}
-            <a href="mailto:codalam@yahoo.co.in" className="font-semibold text-accent hover:underline">
-              codalam@yahoo.co.in
+            <a href="mailto:infofotolaminate@gmail.com" className="font-semibold text-accent hover:underline">
+              infofotolaminate@gmail.com
             </a>
           </p>
         </div>
