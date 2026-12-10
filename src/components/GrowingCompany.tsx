@@ -1,6 +1,6 @@
 "use client";
 
-import { Factory, Award, Users } from "lucide-react";
+import { Factory, Award, Users, Building2 } from "lucide-react";
 
 type GrowingCompanyProps = {
   title?: string;
@@ -9,9 +9,10 @@ type GrowingCompanyProps = {
 };
 
 const defaultStats = [
+  { icon: Factory, value: "1", label: "Manufacturing Unit" },
   { icon: Award, value: "25+", label: "Years Experience" },
   { icon: Users, value: "5,000+", label: "Machines Sold" },
-  { icon: Factory, value: "100+", label: "Corporate Print Houses" },
+  { icon: Building2, value: "100+", label: "Corporate Print Houses" },
   { icon: Award, value: "250+", label: "Repeat Orders" },
 ];
 
@@ -22,9 +23,10 @@ const GrowingCompany = ({
 }: GrowingCompanyProps) => {
   const getIcon = (label: string, index: number) => {
     const l = label.toLowerCase();
+    if (l.includes("manufactur") || l.includes("unit")) return Factory;
     if (l.includes("year") || l.includes("experience")) return Award;
     if (l.includes("machine") || l.includes("sold")) return Users;
-    if (l.includes("corporate") || l.includes("house") || l.includes("unit")) return Factory;
+    if (l.includes("corporate") || l.includes("house")) return Building2;
     if (l.includes("repeat") || l.includes("order")) return Award;
     return defaultStats[index % defaultStats.length]?.icon ?? Factory;
   };
@@ -71,11 +73,11 @@ const GrowingCompany = ({
           </p>
         </div>
 
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4 max-w-6xl mx-auto">
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-5 max-w-7xl mx-auto">
           {statItems.map((item, index) => (
             <div
               key={`${item.label}-${index}`}
-              className="group flex flex-col items-center text-center p-8 rounded-2xl border border-border bg-card/50 backdrop-blur-sm shadow-sm transition-all hover:shadow-industrial hover:border-accent/20"
+              className="group flex flex-col items-center text-center px-5 py-8 rounded-2xl border border-border bg-card/50 backdrop-blur-sm shadow-sm transition-all hover:shadow-industrial hover:border-accent/20"
             >
               <div className="mb-6 flex h-12 w-12 items-center justify-center text-primary group-hover:scale-110 transition-transform">
                 <item.icon size={40} strokeWidth={1.5} />
